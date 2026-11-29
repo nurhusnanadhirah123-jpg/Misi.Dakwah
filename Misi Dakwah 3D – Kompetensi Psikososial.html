@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Misi Dakwah 3D – Kompetensi Psikososial</title>
+<style>
+:root{box-sizing:border-box;--bg:#10202e;--pn:rgba(16,32,46,.92);--tx:#fff;--ac:#ffd23f;--ok:#2ecc71;--bad:#e74c3c;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#87ceeb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--tx);user-select:none;-webkit-user-select:none;touch-action:none}
+#c{position:fixed;inset:0}
+#hud{position:fixed;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 6px) 10px 6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:14px;text-shadow:0 2px 0 rgba(0,0,0,.5);pointer-events:none}
+#hud span.p{background:rgba(0,0,0,.45);padding:4px 10px;border-radius:10px}
+#hud .sp{flex:1}#hud button{pointer-events:auto}
+button{font:inherit;color:inherit;background:#2d5a87;border:0;border-bottom:4px solid #1b3a58;border-radius:10px;padding:8px 14px;cursor:pointer}
+button:active{transform:translateY(2px)}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);padding:10px}
+.card{background:var(--pn);border:3px solid var(--ac);border-radius:16px;padding:14px 18px;max-width:560px;width:100%;max-height:96vh;overflow:auto}
+h1{font-size:20px;margin:0 0 4px;color:var(--ac)}h2{font-size:16px;margin:0 0 8px;color:var(--ac)}p{margin:4px 0;font-size:13px;line-height:1.4}
+#menu{justify-content:flex-start;display:flex;padding-left:calc(env(safe-area-inset-left,0px) + 14px)}
+#menu .card{max-width:50%;min-width:300px}
+.chs{display:flex;gap:8px;margin:8px 0}.chs button{flex:1;font-size:12px;border:3px solid transparent}.chs button b{display:block;font-size:26px}
+.chs button.sel{border-color:var(--ac);background:#3d7ab8}
+input{width:100%;padding:8px;border-radius:8px;border:0;font:inherit;margin:4px 0 6px}
+#qo{display:grid;gap:6px;margin:8px 0}#qo button{text-align:left;font-size:13px}
+#qo button.ok{background:var(--ok);border-color:#1c8a4a}#qo button.bad{background:var(--bad);border-color:#992d22}
+#qf{display:none;margin-top:6px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:3px 6px;text-align:left;border-bottom:1px solid #fff3}
+#dev{position:fixed;top:44px;right:8px;width:230px;max-height:80vh;overflow:auto;background:rgba(0,0,0,.82);border:1px solid #0f0;border-radius:8px;padding:8px;font:11px/1.4 ui-monospace,Menlo,monospace;color:#7CFC00;display:none}
+#dev button{font-size:11px;padding:4px 6px;margin:2px 2px 0 0;border-bottom-width:2px}
+#dev pre{margin:4px 0;white-space:pre-wrap}
+#touch{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 10px);pointer-events:none}
+#touch div{display:flex;gap:12px}#touch button{pointer-events:auto;width:72px;height:72px;font-size:28px;border-radius:50%;opacity:.8;padding:0}
+@media (pointer:coarse){#touch{display:flex}}
+@media (orientation:portrait){#menu{justify-content:center;align-items:flex-start}#menu .card{max-width:100%;min-width:0;padding:10px 12px}#hud{font-size:12px}#touch button{width:64px;height:64px}}
+#pz{position:fixed;top:42%;left:0;right:0;text-align:center;font-size:30px;font-weight:800;display:none;text-shadow:0 3px 0 #000}
+</style></head><body>
+<div id="c"></div>
+<div id="hud">
+<span class="p">⭐ <b id="hs">0</b></span><span class="p">🪙 <b id="hc">0</b></span><span class="p"><b id="hl"></b></span><span class="p">📖 <b id="hq">0/8</b></span><span class="sp"></span>
+<button id="bm">🔊</button><button id="bp">⏸</button><button id="bd">⚙</button></div>
+<div id="dev"><b>PANEL PEMBANGUN</b><pre id="ds"></pre>
+<label><input type="checkbox" id="dg" style="width:auto"> Mod Tuhan (kebal)</label><br>
+Laju: <input type="range" id="dv" min="0.5" max="2" step="0.1" value="1" style="width:100px"><br>
+<button id="d1">+Nyawa</button><button id="d2">→ Soalan</button><button id="d3">→ Bendera</button><button id="d4">Reset</button><button id="d5">Kosong Skor</button>
+<pre id="dl"></pre></div>
+<div id="pz">⏸ JEDA</div>
+<div id="touch"><div><button id="tl">◀</button><button id="tr">▶</button></div><div><button id="tj">⤒</button></div></div>
+
+<div class="ov" id="menu"><div class="card">
+<h1>🕌 MISI DAKWAH 3D</h1>
+<p><b>Kompetensi Pendakwah dalam Memahami Keperluan Psikososial Sasaran Dakwah</b></p>
+<p>Lompat, kutip syiling, tewaskan “Tekanan”, dan hantuk blok <b>?</b> dari bawah untuk menjawab soalan. Jawapan salah = kehilangan nyawa!</p>
+<input id="nm" maxlength="14" placeholder="Nama anda" value="Pemain">
+<div class="chs" id="chs"></div>
+<p>⌨ ← → / A D : gerak · Space / ↑ : lompat · P : jeda · M : bunyi · F2 : panel pembangun<br>🔊 Boleh main landscape atau portrait. Jika senyap, naikkan volum dan matikan mod senyap telefon.</p>
+<button id="go" style="width:100%;margin-top:6px;background:#27ae60;border-bottom-color:#1c7a45;font-size:16px">▶ MULA MAIN</button>
+</div></div>
+
+<div class="ov" id="quiz"><div class="card">
+<h2 id="qt"></h2><p id="qq" style="font-size:15px;font-weight:700"></p><div id="qo"></div>
+<div id="qf"><p id="qm"></p><button id="qn" style="margin-top:6px">Teruskan ▶</button></div></div></div>
+
+<div class="ov" id="end"><div class="card">
+<h1 id="et"></h1><p id="es"></p><h2 style="margin-top:10px">🏆 Papan Skor</h2><table id="lb"></table>
+<div style="display:flex;gap:8px;margin-top:10px"><button id="e1" style="flex:1;background:#27ae60">Main Semula</button><button id="e2" style="flex:1">Menu</button></div><button id="e3" style="width:100%;margin-top:8px;background:#c0392b;border-bottom-color:#7f2419">🗑 Kosongkan Papan Skor</button></div></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const QS=[
+{q:"Apakah maksud keperluan psikososial mad’u?",o:["Keperluan emosi, mental dan hubungan sosial individu","Keperluan harta dan pangkat sahaja","Keperluan ibadah khusus sahaja","Keperluan pendidikan formal sahaja"],a:0,e:"Psikososial menggabungkan aspek psikologi (emosi, fikiran) dan sosial (keluarga, rakan, komuniti) yang mempengaruhi penerimaan dakwah."},
+{q:"Mad’u menangis kerana tekanan hidup. Sikap pendakwah yang paling tepat?",o:["Terus menegur kesalahannya","Berempati dan mendengar tanpa menghakimi","Menasihatinya supaya tidak mengadu","Menukar topik kepada hukum fiqh"],a:1,e:"Empati membina kepercayaan; mad’u lebih terbuka apabila merasa difahami."},
+{q:"Menurut hierarki Maslow, apakah langkah pertama kepada mad’u yang kebuluran?",o:["Ceramah panjang tentang akidah","Memenuhi keperluan asas seperti makanan dahulu","Mengajaknya menyertai kuliah","Menegur cara hidupnya"],a:1,e:"Dakwah bil hal: keperluan asas dipenuhi dahulu sebelum mesej dakwah dapat diterima."},
+{q:"Kemahiran komunikasi utama untuk memahami masalah mad’u ialah…",o:["Mendengar secara aktif","Bercakap dengan pantas","Mengelak kontak mata","Memberi arahan sahaja"],a:0,e:"Mendengar aktif membantu pendakwah mengenal pasti punca sebenar masalah psikososial."},
+{q:"Ayat dakwah dengan hikmah dan nasihat yang baik (An-Nahl: 125) menuntut pendakwah…",o:["Guna satu kaedah untuk semua orang","Menyesuaikan pendekatan dengan keadaan dan jiwa mad’u","Mengelak berdialog","Menggunakan bahasa yang keras"],a:1,e:"Hikmah bermaksud tepat pada masa, kaedah dan sasaran."},
+{q:"Mualaf menghadapi tekanan keluarga dan stigma sosial. Peranan pendakwah?",o:["Membiarkan mereka bersendirian","Menjadi pendamping dan membina sokongan komuniti","Mendesak mereka memutuskan hubungan keluarga","Menyebarkan kisah mereka"],a:1,e:"Sokongan sosial dan ukhuwah membantu mualaf kekal tenang dan istiqamah."},
+{q:"Ciri kecerdasan emosi yang penting bagi pendakwah ialah…",o:["Cepat marah bila ditolak","Mengawal emosi, sabar dan peka perasaan orang lain","Tidak peduli reaksi mad’u","Mementingkan pujian"],a:1,e:"Kecerdasan emosi membolehkan pendakwah kekal tenang dan berhemah."},
+{q:"Mad’u berkongsi masalah peribadi secara sulit. Tindakan yang betul?",o:["Menjaga amanah dan kerahsiaan","Berkongsi di media sosial sebagai contoh","Menceritakan kepada jiran","Menjadikannya bahan jenaka"],a:0,e:"Menjaga rahsia ialah amanah dan etika; ia mengekalkan kepercayaan mad’u."}
+];
+QS.push({q:"Mad’u menolak dakwah. Apakah tindakan terbaik pendakwah?",o:["Memaksa dan memberi amaran","Bersabar, mengkaji puncanya dan mencuba pendekatan lain","Memulaukan terus","Menyalahkan mad’u di khalayak"],a:1,e:"Penolakan sering berpunca daripada faktor psikologi atau sosial; sabar dan hikmah lebih berkesan."});
+const NQ=QS.length;
+const CH=[{n:"Ahmad",e:"👳",skin:0xf1c27d,body:0x2e86de,legs:0x1e3799,top:"cap"},
+{n:"Aisyah",e:"🧕",skin:0xf1c27d,body:0xe84393,legs:0xb33771,top:"hijab"},
+{n:"Robo-Da’i",e:"🤖",skin:0xb2bec3,body:0x636e72,legs:0x2d3436,top:"robot"}];
+let sel=0;
+// ---------- audio ----------
+let ac,mg,sg,musicOn=true,ms=0,mt;
+function silentWav(){const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer);const s=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));s(0,"RIFF");v.setUint32(4,36+n,true);s(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,"data");v.setUint32(40,n,true);b.fill(128,44);return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+let ael;function aud(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();const cp=ac.createDynamicsCompressor();cp.connect(ac.destination);mg=ac.createGain();mg.gain.value=1;mg.connect(cp);sg=ac.createGain();sg.gain.value=musicOn?2:0;sg.connect(cp);const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);try{ael=new Audio(silentWav());ael.loop=true;ael.play().catch(()=>{})}catch(e){}}if(ac.state!=="running")ac.resume()}catch(e){}}
+["pointerdown","touchend","keydown","click"].forEach(ev=>addEventListener(ev,aud,{passive:true}));
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function tone(f,d,type,v,dest,t0,f2){const o=ac.createOscillator(),g=ac.createGain(),t=t0||ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.02)}
+const MEL=[72,0,74,76,0,79,0,76,74,0,72,0,79,0,0,0,77,0,76,74,0,72,0,74,76,0,69,0,71,0,72,0],BS=[48,0,55,0,48,0,55,0,43,0,50,0,43,0,50,0,45,0,52,0,45,0,52,0,41,0,48,0,43,0,50,0];
+function music(){clearInterval(mt);if(!ac||!musicOn)return;mt=setInterval(()=>{const t=ac.currentTime,i=ms%32,n=MEL[i],b=BS[i];if(n)tone(mf(n),.14,"square",.11,mg,t);if(b)tone(mf(b-12),.16,"triangle",.25,mg,t);if(i%2===1)tone(8000,.03,"square",.015,mg,t);ms++},125)}
+function sfx(k){if(!ac)return;const t=ac.currentTime;
+if(k==="jump")tone(300,.15,"square",.1,sg,t,700);
+else if(k==="coin"){tone(988,.08,"square",.1,sg,t);tone(1319,.2,"square",.1,sg,t+.07)}
+else if(k==="stomp")tone(300,.15,"sawtooth",.15,sg,t,80);
+else if(k==="hurt")tone(400,.35,"sawtooth",.15,sg,t,70);
+else if(k==="qhit")tone(200,.12,"square",.12,sg,t,500);
+else if(k==="ok")[523,659,784,1047].forEach((f,i)=>tone(f,.18,"square",.1,sg,t+i*.08));
+else if(k==="bad"){tone(220,.2,"sawtooth",.12,sg,t);tone(150,.4,"sawtooth",.12,sg,t+.18)}
+else if(k==="win")[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.25,"square",.1,sg,t+i*.12))}
+// ---------- three ----------
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));$("c").appendChild(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x87ceeb);S.fog=new THREE.Fog(0x87ceeb,45,130);
+const CAM=new THREE.PerspectiveCamera(50,1,.1,200);
+S.add(new THREE.HemisphereLight(0xffffff,0x6b8e4e,.9));const DL=new THREE.DirectionalLight(0xffffff,.7);DL.position.set(8,14,10);S.add(DL);
+let CD=15;function rs(){R.setSize(innerWidth,innerHeight);const a=innerWidth/innerHeight;CAM.aspect=a;if(a<1){CAM.fov=65;CD=Math.min(40,18/(2*Math.tan(32.5*Math.PI/180)*a))}else{CAM.fov=a<1.5?62:50;CD=15}CAM.updateProjectionMatrix()}addEventListener("resize",rs);rs();
+const GEO=new THREE.BoxGeometry(1,1,1),MC={};
+function mat(c){return MC[c]||(MC[c]=new THREE.MeshLambertMaterial({color:c}))}
+function bx(w,h,d,c,x,y,z,par){const m=new THREE.Mesh(GEO,mat(c));m.scale.set(w,h,d);m.position.set(x||0,y||0,z||0);(par||S).add(m);return m}
+const qtex=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const g=c.getContext("2d");g.fillStyle="#f6b93b";g.fillRect(0,0,64,64);g.strokeStyle="#b7791f";g.lineWidth=6;g.strokeRect(3,3,58,58);g.fillStyle="#fff";g.font="bold 44px sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText("?",32,36);return new THREE.CanvasTexture(c)})();
+// ---------- level ----------
+const SOL=[],COINS=[],ENS=[],QB=[];
+function solid(x0,x1,y0,y1,o){const s=Object.assign({x0,x1,y0,y1},o||{});SOL.push(s);return s}
+const GR=[[-12,20],[24,44],[48,70],[75,100],[104,132]];
+GR.forEach(([a,b])=>{solid(a,b,-4,0,{g:1});bx(b-a,3.6,6,0x8d5a2b,(a+b)/2,-1.8,0);bx(b-a,.4,6,0x4cae4f,(a+b)/2,-.2,0)});
+[[22,2.2,3],[46,2.2,3],[73,2.2,3],[102,2.2,3]].forEach(([x,t,w])=>{solid(x-w/2,x+w/2,t-.6,t);bx(w,.6,1.6,0xd35400,x,t-.3,0)});
+[8,16,28,38,52,64,80,95].forEach((x,i)=>{const s=solid(x-.6,x+.6,2.7,3.9,{q:1,qi:i,used:0});const m=new THREE.Mesh(GEO,new THREE.MeshLambertMaterial({map:qtex}));m.scale.set(1.2,1.2,1.2);m.position.set(x,3.3,0);S.add(m);s.m=m;QB.push(s)});
+const CG=new THREE.BoxGeometry(.5,.5,.15),CM=new THREE.MeshLambertMaterial({color:0xffd32a,emissive:0x665500});
+for(let x=-5;x<=130;x+=3){const on=GR.some(g=>x>g[0]+1&&x<g[1]-1);const m=new THREE.Mesh(CG,CM);m.position.set(x,on?1.4:3.6,0);S.add(m);COINS.push({m,x,y:on?1.4:3.6,got:0})}
+[12,33,58,88,112].forEach((x,i)=>{const g=new THREE.Group();bx(1,1,1,0xc0392b,0,.5,0,g);bx(.9,.2,.1,0x2c0b08,0,.8,.52,g);bx(.25,.25,.1,0xffffff,-.25,.55,.52,g);bx(.25,.25,.1,0xffffff,.25,.55,.52,g);bx(.1,.12,.1,0,-.25,.55,.58,g);bx(.1,.12,.1,0,.25,.55,.58,g);g.position.set(x,0,0);S.add(g);ENS.push({g,x,x0:x-3,x1:x+3,d:1,alive:1,x_:x})});
+bx(.2,7,.2,0xecf0f1,126,3.5,0);const FL=bx(1.6,1.1,.1,0xe74c3c,126.9,6.4,0);bx(.5,.5,.5,0xf1c40f,126,7.2,0);
+let sd=7;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+for(let i=0;i<40;i++){const x=-12+i*3.6+rnd()*2,z=-4-rnd()*5,h=1.5+rnd()*1.5;bx(.5,h,.5,0x6d4c2a,x,h/2,z);bx(2,1.6,2,0x2f9e44,x,h+.6,z)}
+for(let i=0;i<9;i++){const w=14+rnd()*10;bx(w,6+rnd()*6,6,0x5aa469,-10+i*18,0,-20-rnd()*4)}
+for(let i=0;i<22;i++){const x=-10+i*7+rnd()*4,y=11+rnd()*5,z=-12-rnd()*6;bx(3,1,1.6,0xffffff,x,y,z);bx(2,.8,1.4,0xffffff,x+.7,y+.7,z)}
+// ---------- player ----------
+let PM,LL,RL,LA,RA;
+function mkChar(i){if(PM)S.remove(PM);const c=CH[i],g=new THREE.Group();
+bx(.8,.8,.5,c.body,0,.95,0,g);bx(.7,.6,.6,c.skin,0,1.65,0,g);
+LL=new THREE.Group();LL.position.set(-.2,.55,0);bx(.3,.55,.3,c.legs,0,-.27,0,LL);g.add(LL);
+RL=new THREE.Group();RL.position.set(.2,.55,0);bx(.3,.55,.3,c.legs,0,-.27,0,RL);g.add(RL);
+LA=new THREE.Group();LA.position.set(-.55,1.3,0);bx(.25,.7,.25,c.body,0,-.3,0,LA);g.add(LA);
+RA=new THREE.Group();RA.position.set(.55,1.3,0);bx(.25,.7,.25,c.body,0,-.3,0,RA);g.add(RA);
+bx(.12,.12,.1,0,-.17,1.72,.31,g);bx(.12,.12,.1,0,.17,1.72,.31,g);
+if(c.top==="cap"){bx(.78,.25,.68,0x111111,0,2.05,0,g)}
+else if(c.top==="hijab"){bx(.85,.95,.75,0xfd79a8,0,1.72,-.04,g);bx(.55,.4,.05,c.skin,0,1.68,.35,g);bx(.12,.12,.1,0,-.14,1.72,.39,g);bx(.12,.12,.1,0,.14,1.72,.39,g)}
+else{bx(.08,.4,.08,0x2d3436,0,2.15,0,g);bx(.2,.2,.2,0xff4757,0,2.4,0,g)}
+PM=g;S.add(g)}
+const PW=.7,PH=1.85;let P,state="menu",paused=false,score=0,coins=0,lives=3,correct=0,answered=0,shake=0,keys={l:0,r:0,j:0},jb=0,cx=0,god=false,spd=1,logs=[],PT=[];
+function log(m){logs.unshift(m);logs.length=6}
+function reset(){P={x:0,y:.01,vx:0,vy:0,face:1,ground:0,coy:0,inv:0,sx:0,sy:.01};score=coins=correct=answered=0;lives=3;
+COINS.forEach(c=>{c.got=0;c.m.visible=true});ENS.forEach(e=>{e.alive=1;e.g.visible=true;e.g.position.x=e.x});
+QB.forEach(q=>{q.used=0;q.m.material=new THREE.MeshLambertMaterial({map:qtex})});log("Permainan dimulakan");hud()}
+function hud(){$("hs").textContent=score;$("hc").textContent=coins;$("hl").textContent="❤".repeat(Math.max(lives,0))||"💀";$("hq").textContent=correct+"/"+NQ}
+function burst(x,y,c,n){for(let i=0;i<n;i++){const m=new THREE.Mesh(GEO,mat(c));m.scale.setScalar(.15+Math.random()*.15);m.position.set(x,y,0);S.add(m);PT.push({m,vx:(Math.random()-.5)*8,vy:Math.random()*8+2,vz:(Math.random()-.5)*4,l:.8})}}
+function hurt(){if(P.inv>0||god)return;lives--;P.inv=1.6;P.vy=11;P.vx=0;shake=.7;sfx("hurt");burst(P.x,P.y+1,0xe74c3c,12);hud();log("Terkena! Nyawa "+lives);if(lives<=0)endGame(false)}
+function ov(o,s){$(o).style.display=s?"flex":"none"}
+// ---------- quiz ----------
+let cur,order,ansd;
+function openQuiz(s){state="quiz";cur=s;ansd=false;const q=QS[s.qi];order=[0,1,2,3].sort(()=>Math.random()-.5);$("qt").textContent="📖 Soalan "+(s.qi+1)+"/"+NQ;$("qq").textContent=q.q;$("qo").innerHTML="";
+order.forEach((oi,i)=>{const b=document.createElement("button");b.textContent=(i+1)+". "+q.o[oi];b.onclick=()=>answer(i);$("qo").appendChild(b)});$("qf").style.display="none";ov("quiz",1);sfx("qhit");burst(s.m.position.x,4,0xffd32a,10);s.used=1;s.m.material=new THREE.MeshLambertMaterial({color:0x7f8c8d})}
+function answer(i){if(ansd)return;ansd=true;answered++;const q=QS[cur.qi],ok=order[i]===q.a,bs=$("qo").children;bs[i].className=ok?"ok":"bad";bs[order.indexOf(q.a)].className="ok";
+if(ok){score+=100;correct++;sfx("ok");burst(cur.m.position.x,4.5,0x2ecc71,20)}else{lives--;shake=.4;sfx("bad");log("Jawapan salah")}
+$("qm").innerHTML=(ok?"✅ <b>Betul! +100</b> ":"❌ <b>Salah! –1 nyawa</b> ")+q.e;$("qf").style.display="block";hud()}
+$("qn").onclick=()=>{ov("quiz",0);if(lives<=0)endGame(false);else state="play"};
+// ---------- end ----------
+function lbGet(){try{return JSON.parse(localStorage.getItem("kpd_lb")||"[]")}catch(e){return[]}}
+function endGame(win){state="end";if(win){score+=lives*50;sfx("win")}hud();
+const lb=lbGet();lb.push({n:$("nm").value||"Pemain",s:score,c:correct});lb.sort((a,b)=>b.s-a.s);const top=lb.slice(0,5);try{localStorage.setItem("kpd_lb",JSON.stringify(top))}catch(e){}
+const rk=correct>=7?"Pendakwah Mahir 🌟":correct>=5?"Pendakwah Berkompetensi 👍":correct>=3?"Pendakwah Pelatih 📘":"Teruskan Belajar 💪";
+$("et").textContent=win?"🎉 Misi Berjaya!":"💔 Permainan Tamat";$("es").innerHTML="Skor: <b>"+score+"</b> · Syiling: "+coins+" · Betul: "+correct+"/"+NQ+"<br>Pangkat: <b>"+rk+"</b>";
+$("lb").innerHTML="<tr><th>#</th><th>Nama</th><th>Skor</th><th>Betul</th></tr>"+top.map((r,i)=>"<tr><td>"+(i+1)+"</td><td></td><td>"+r.s+"</td><td>"+r.c+"/"+NQ+"</td></tr>").join("");
+[...$("lb").rows].slice(1).forEach((tr,i)=>tr.cells[1].textContent=top[i].n);ov("end",1)}
+// ---------- input ----------
+const KM={ArrowLeft:"l",KeyA:"l",ArrowRight:"r",KeyD:"r"};
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"&&e.target.type!=="range"&&e.target.type!=="checkbox")return;
+if(KM[e.code]){keys[KM[e.code]]=1;e.preventDefault()}
+if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW"){if(!keys.j)jb=.12;keys.j=1;e.preventDefault()}
+if(state==="quiz"&&/^Digit[1-4]$/.test(e.code))answer(+e.code[5]-1);
+if(e.code==="KeyP")pz();if(e.code==="KeyM")mute();if(e.code==="F2"){e.preventDefault();dv()}});
+addEventListener("keyup",e=>{if(KM[e.code])keys[KM[e.code]]=0;if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW")keys.j=0});
+function hold(id,k){const b=$(id);b.addEventListener("pointerdown",e=>{e.preventDefault();aud();if(k==="j"&&!keys.j)jb=.12;keys[k]=1});["pointerup","pointerleave","pointercancel"].forEach(ev=>b.addEventListener(ev,()=>keys[k]=0))}
+hold("tl","l");hold("tr","r");hold("tj","j");
+function pz(){if(state!=="play")return;paused=!paused;$("pz").style.display=paused?"block":"none"}
+function mute(){musicOn=!musicOn;$("bm").textContent=musicOn?"🔊":"🔇";if(sg)sg.gain.value=musicOn?2:0;musicOn?music():clearInterval(mt)}
+function dv(){const d=$("dev");d.style.display=d.style.display==="block"?"none":"block"}
+$("bp").onclick=pz;$("bm").onclick=mute;$("bd").onclick=dv;
+$("dg").onchange=e=>god=e.target.checked;$("dv").oninput=e=>spd=+e.target.value;
+$("d1").onclick=()=>{lives++;hud()};$("d2").onclick=()=>{const q=QB.find(q=>!q.used&&q.m.position.x>P.x);if(q){P.x=q.m.position.x-2;P.y=.1;P.vy=0}};$("d3").onclick=()=>{P.x=122;P.y=.1;P.vy=0};$("d4").onclick=()=>{reset()};
+CH.forEach((c,i)=>{const b=document.createElement("button");b.innerHTML="<b>"+c.e+"</b>"+c.n;b.onclick=()=>{sel=i;mkChar(i);[...$("chs").children].forEach((x,j)=>x.classList.toggle("sel",j===i))};$("chs").appendChild(b)});
+$("chs").children[0].classList.add("sel");
+function start(){aud();music();sfx("coin");reset();mkChar(sel);ov("menu",0);ov("end",0);state="play";paused=false}
+$("go").onclick=start;function clearLB(){try{localStorage.removeItem("kpd_lb")}catch(e){}$("lb").innerHTML="<tr><td>Papan skor telah dikosongkan.</td></tr>";log("Papan skor dikosongkan")}$("e3").onclick=clearLB;$("d5").onclick=clearLB;$("e1").onclick=start;$("e2").onclick=()=>{ov("end",0);ov("menu",1);reset();state="menu"};
+// ---------- loop ----------
+const ov_=(a,b)=>a.x-PW/2<b.x1&&a.x+PW/2>b.x0&&a.y<b.y1&&a.y+PH>b.y0;
+function update(dt){const ax=keys.r-keys.l;P.vx=ax*8*spd;if(ax)P.face=ax;
+if(P.ground)P.coy=.1;else P.coy-=dt;jb-=dt;
+if(jb>0&&P.coy>0){P.vy=15;P.coy=0;jb=0;P.ground=0;sfx("jump")}
+if(!keys.j&&P.vy>6)P.vy-=60*dt;
+P.vy=Math.max(P.vy-38*dt,-30);P.inv-=dt;
+P.x+=P.vx*dt;if(P.x<-10)P.x=-10;
+for(const s of SOL)if(ov_(P,s)){if(P.vx>0)P.x=s.x0-PW/2;else if(P.vx<0)P.x=s.x1+PW/2}
+P.y+=P.vy*dt;P.ground=0;
+for(const s of SOL)if(ov_(P,s)){if(P.vy<=0){P.y=s.y1;P.vy=0;P.ground=1;if(P.x>s.x0+1&&P.x<s.x1-1){P.sx=P.x;P.sy=s.y1}}else{P.y=s.y0-PH;P.vy=0;if(s.q&&!s.used){openQuiz(s);return}}}
+if(P.y<-10){lives--;shake=.4;sfx("hurt");hud();if(lives<=0){endGame(false);return}P.x=P.sx;P.y=P.sy+.5;P.vy=0;P.inv=2}
+COINS.forEach(c=>{if(!c.got&&Math.abs(c.x-P.x)<.8&&Math.abs(c.y-(P.y+.9))<1.1){c.got=1;c.m.visible=false;coins++;score+=10;sfx("coin");burst(c.x,c.y,0xffd32a,6);hud()}});
+ENS.forEach(e=>{if(!e.alive)return;e.g.position.x+=e.d*2.2*dt;if(e.g.position.x>e.x1)e.d=-1;if(e.g.position.x<e.x0)e.d=1;
+const ex=e.g.position.x;if(Math.abs(ex-P.x)<.8&&P.y<.95&&P.y+PH>0){if(P.vy<0&&P.y>.45){e.alive=0;e.g.visible=false;P.vy=11;score+=50;sfx("stomp");burst(ex,.5,0xc0392b,14);hud();log("Tekanan ditewaskan +50")}else hurt()}});
+if(P.x>125&&state==="play")endGame(true)}
+let last=performance.now(),fa=0,fn=0,fps=0,fu=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min((t-last)/1000,.033);last=t;fa+=dt;fn++;if(fa>.5){fps=Math.round(fn/fa);fa=fn=0}
+if(state==="play"&&!paused)update(dt);
+PT=PT.filter(p=>{p.l-=dt;p.vy-=20*dt;p.m.position.x+=p.vx*dt;p.m.position.y+=p.vy*dt;p.m.position.z+=p.vz*dt;if(p.l<=0){S.remove(p.m);return false}return true});
+if(PM){PM.position.set(P.x,P.y,0);
+if(state==="menu"){PM.rotation.y+=dt*1.5;LL.rotation.x=RL.rotation.x=LA.rotation.x=RA.rotation.x=0}
+else{const mv=Math.abs(P.vx)>.1&&P.ground,w=Math.sin(t*.015)*.9;LL.rotation.x=mv?w:(P.ground?0:.5);RL.rotation.x=mv?-w:(P.ground?0:-.5);LA.rotation.x=mv?-w:(P.ground?0:-2.4);RA.rotation.x=mv?w:(P.ground?0:-2.4);
+const tr=P.face>0?Math.PI/2:-Math.PI/2;PM.rotation.y+=(tr-PM.rotation.y)*Math.min(1,dt*15);PM.visible=P.inv>0?Math.floor(t/80)%2===0:true}}
+COINS.forEach(c=>c.m.rotation.y+=dt*4);QB.forEach(q=>{if(!q.used)q.m.rotation.y=Math.sin(t*.003)*.15});FL.rotation.z=Math.sin(t*.005)*.08;
+const pt=innerWidth<innerHeight,tx=state==="menu"?(pt?P.x:P.x-3):P.x+(pt?2:3);cx+=(tx-cx)*Math.min(1,dt*6);shake=Math.max(0,shake-dt);
+const sx=(Math.random()-.5)*shake*3,sy=(Math.random()-.5)*shake*3;
+CAM.position.set(cx+sx,(state==="menu"?4:5.5)+sy+(pt?CD*.12:0),state==="menu"&&!pt?11:CD);CAM.lookAt(cx,state==="menu"?(pt?5:2):(pt?4.5:3.2),0);
+R.render(S,CAM);
+fu+=dt;if(fu>.2&&$("dev").style.display==="block"){fu=0;$("ds").textContent=
+"FPS    : "+fps+"\nStatus : "+state+(paused?" (jeda)":"")+"\nPos    : "+P.x.toFixed(1)+", "+P.y.toFixed(1)+"\nVel    : "+P.vx.toFixed(1)+", "+P.vy.toFixed(1)+"\nTanah  : "+P.ground+"  Kebal: "+Math.max(0,P.inv).toFixed(1)+"\nNyawa  : "+lives+"  Skor: "+score+"\nSoalan : "+answered+"/"+NQ+" (betul "+correct+")\nMusuh  : "+ENS.filter(e=>e.alive).length+"/"+ENS.length+"\nSyiling: "+coins+"/"+COINS.length+"\nDraw   : "+R.info.render.calls+"  Tri: "+R.info.render.triangles+"\nObjek  : "+S.children.length;
+$("dl").textContent=logs.filter(Boolean).map(x=>"› "+x).join("\n")}}
+P={x:0,y:.01,vx:0,vy:0,face:1,ground:0,coy:0,inv:0,sx:0,sy:.01};mkChar(0);reset();ov("menu",1);requestAnimationFrame(frame);
+</script></body></html>
